@@ -39,8 +39,6 @@ Farver og fontstørrelser defineres i en generel settingsfil. Denne settingsfil 
 ```
 
 ### Specificitet
-**@todo** Afklaring af hvordan dette skal løses
-
 Når man får opbygget et hieraki af komponenter kan der opstå et problem med at der er sammenfald mellem navngivning af klasser imellem en over > under komponent
 
 ```scss
@@ -55,18 +53,8 @@ Når man får opbygget et hieraki af komponenter kan der opstå et problem med a
 }
 ```
 
-Dette kan enten løses ved øget specificitet 
+Dette problem løses for det meste ved at tilføje modulnavn som et namespace til underelementer (I stil med BEM)
 
-```scss
-.parent {
-  > .title {}
-}
-
-.child {
-   > .title {}
-}
-```
-Eller ved at tilføje et namespace til underelementer
 ```scss
 .parent {
   .parent-title {}
@@ -78,6 +66,17 @@ Eller ved at tilføje et namespace til underelementer
 ```
 
 
+Der kan være tilfælde hvor det løses ved øget specificitet 
+
+```scss
+.parent {
+  > .title {}
+}
+
+.child {
+   > .title {}
+}
+```
 
 ## Abstracte klasser
 Hvis der er noget generisk styling som skal bruges i forskellige moduler, kan dette abstraheres ud i nogle abstrakte klasser. 
@@ -102,6 +101,12 @@ for at implementere en abstract klasse extender man en klasse med den abstrakte 
   }
 }
 ```
+
+## Imports
+Hvis man skal bruge variabler, mixins, abstrakte klasser eller andet, skal disse importeres i starten af modulet for at være tilgængeligt. Disse vil altså ikke være globalt tilgængelig som normalt. Dette gør det tydeligt hvor ting kommer fra. 
+
+## Webpack
+Der vil blive genereret et stylesheet for hvert endpoint, og man skal huske at importere stylesheet i en template. Større generelle biblioteker f.eks. normalize.css kan importeres i en template for sig selv. 
 
 ## Grid
 Grid implementeres med Suzy. Detaljerne omkring implementering kan læses i dokumentationen:
