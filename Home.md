@@ -1,3 +1,2 @@
-Welcome to the biblo wiki!
-
+Denne wiki indeholder guidelines for kode i biblo projektet
 
