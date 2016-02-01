@@ -44,7 +44,108 @@ En konstant tilføjes ved følgende trin:
     ```
 
 ## Components
-bob
+I denne mappe finder man alle React komponenter. Navnekonventionen for komponenter er ``` KomponentCamelCase.component.js```. Hver JavaScript fil må højst indeholde en React komponent. Styling findes sammen med komponenter i form a partials, navnet på de partials er ```_komponentnavn.component.scss```.
+
+I projektet skelner man mellem to typer af react komponenter, netop dummer og kloge komponenter.
+
+Et dumt komponent er et komponent som renderes udelukkende baseret på de props den modtager.
+
+Et klogt komponent er et komponent som kender til state og er integreret med actions. Det er et klogt komponents ansvar at sende funktioner med actions og props ned i hierakiet. Kloge komponenter må ikke nestes, de kan dog være side om side.
+
+### Dumme komponenter
+Et eksempel på et dumt komponent kunne være en submit knap, som kan se ud som følger:
+
+```javascript
+'use strict';
+
+import React from 'react';
+import './_roundedbutton.submit.component.scss';
+
+const RoundedButtonSubmit = ({clickFunction, buttonText}) => {
+  return (
+    <input className="rounded-button-submit" onClick={clickFunction} type='submit' value={buttonText} />
+  );
+};
+
+RoundedButtonSubmit.displayName = 'RoundedButton.submit.component';
+
+RoundedButtonSubmit.propTypes = {
+  buttonText: React.PropTypes.string.isRequired,
+  clickFunction: React.PropTypes.func
+};
+
+RoundedButtonSubmit.defaultProps = {
+  clickFunction: () => {}
+};
+
+export default RoundedButtonSubmit;
+```
+
+### Kloge komponenter
+Et eksempel på et klogt komponent kunne være gruppe oprettelses containeren. Den ser ud som følger:
+```javascript
+'use strict';
+
+// Først importerer man de biblioteker der er brug for, her er et rimeligt generisk bud:
+// Libraries
+import React from 'react';
+import {bindActionCreators} from 'redux';
+import {connect} from 'react-redux';
+import 'normalize.css';
+
+// Dernæst det relevante dumme komponenter:
+// Components
+import GroupForm from '../General/GroupForm.component';
+import BackButton from '../../General/BackButton.component';
+
+// Så henter vi de relevante actions ind:
+// Actions
+import * as groupActions from '../../../Actions/group.actions';
+
+// Og til importerer vi den relevanter SASS partial.
+// SASS
+import './_groupcreatecontainer.component.scss';
+
+// Nu kan komponenten oprettes
+class GroupCreateContainer extends React.Component {
+  render() {
+    return (
+      <div className="group-create">
+        <BackButton />
+        <h1>Opret gruppe</h1>
+        <GroupForm />
+      </div>
+    );
+  }
+}
+
+GroupCreateContainer.displayName = 'GroupCreateContainer';
+GroupCreateContainer.propTypes = {
+  group: React.PropTypes.object.isRequired,
+  actions: React.PropTypes.object.isRequired
+};
+
+// Så opsættes redux så state og actions bliver indskudt som props på komponenten. 
+// Funktionen her returnerer komponenten med state og actions som props.
+/**
+ * Connect the redux state and actions to container props
+ */
+export default connect(
+  // Map redux state to group prop
+  (state) => {
+    return {
+      group: state.groupReducer
+    };
+  },
+
+  // Map group actions to actions props
+  (dispatch) => {
+    return {
+      actions: bindActionCreators(groupActions, dispatch)
+    };
+  }
+)(GroupCreateContainer);
+```
 
 ## Reducers
 bob
