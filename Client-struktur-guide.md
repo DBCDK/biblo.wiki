@@ -148,13 +148,13 @@ export default connect(
 ```
 
 ## Reducers
-bob
+[Kommer snart]
 
 ## Utils
-bob
+[Kommer snart]
 
 ## Top level
-bob
+[Kommer snart]
 
 # Videre læsning
 * React
