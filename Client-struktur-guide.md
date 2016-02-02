@@ -53,6 +53,7 @@ Et dumt komponent er et komponent som renderes udelukkende baseret på de props 
 Et klogt komponent er et komponent som kender til state og er integreret med actions. Det er et klogt komponents ansvar at sende funktioner med actions og props ned i hierakiet. Kloge komponenter må ikke nestes, de kan dog være side om side.
 
 ### Dumme komponenter
+Et dumt komponent laver så lidt som den kan, den får alt foræret. Dette betyder at man kan lave de fleste dumme komponenter som funktionelt rene komponenter.
 Et eksempel på et dumt komponent kunne være en submit knap, som kan se ud som følger:
 
 ```javascript
@@ -184,6 +185,8 @@ export default connect(
   }
 )(GroupCreateContainer);
 ```
+
+Det vigtige ved eksemplet herover, er at det er kun denne komponent som kender til state og actions. Denne komponent sender alt det nødvendige information og alle funktioner videre ned i komponent strukturen.
 
 ## Reducers
 [Kommer snart]
