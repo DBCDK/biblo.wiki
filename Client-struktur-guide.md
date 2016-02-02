@@ -170,10 +170,10 @@ Det vigtige ved eksemplet herover, er at det er kun denne komponent som kender t
 [Kommer snart]
 
 ## Utils
-[Kommer snart]
+Rimeligt generisk mappe til ting der skal bruges på kryds og på tværs. Lige nu indeholder den en enkelt fil, som indeholder en enkelt funktion, der bruger til at klone et object med ændringer, ind i et ny object.
 
 ## Top level
-[Kommer snart]
+På top niveau findes App.js, som injector redux ind i komponenter som renderes. Filen eksponerer en renderComponent funktion som skal benyttes til at renderer komponenter. Derudover anvender den redux-thunk som giver os muligheden for asynkrone actions.
 
 # Videre læsning
 * React
