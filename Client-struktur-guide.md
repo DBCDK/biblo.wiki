@@ -109,38 +109,15 @@ import './_groupcreatecontainer.component.scss';
 
 // Nu kan komponenten oprettes
 class GroupCreateContainer extends React.Component {
-  // Denne funktion bliver kaldt når GroupForm komponenten modtager en submit.
-  // Hvis browseren understøtter det, benytter vi FormData til at sende responsen asynkront,
-  // ellers bliver formen sendt som en almindelig post request.
-  groupFormSubmit(formElement, event) {
+  groupFormSubmit(event, name, description) {
     if ('FormData' in window) {
       event.preventDefault();
-      let formData = new FormData(formElement);
-
-      // imageFile er kun sat hvis man vælger at uploade en billede, dette kan ske både ved drag and drop
-      // og ved en almindelig file input.
-      if (this.props.group.imageFile) {
-        formData.append('group_image', this.props.group.imageFile);
-      }
-
-      let request = new XMLHttpRequest();
-      request.open('POST', window.location.href);
-      request.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-      request.onreadystatechange = (event) => {
-        if (
-          event.currentTarget.readyState === 4 &&
-          event.currentTarget.status !== 404 &&
-          event.currentTarget.status !== 500 &&
-          event.currentTarget.status !== 403
-        ) {
-          const data = JSON.parse(event.target.response);
-          alert(data.status); // eslint-disable-line no-alert
-        }
-        else if (event.currentTarget.readyState === 4) {
-          alert('error occurred'); // eslint-disable-line no-alert
-        }
-      };
-      request.send(formData);
+      this.props.actions.asyncSubmitGroupCreateForm(
+        this.props.group.imageFile,
+        name,
+        description,
+        this.props.group.colour
+      );
     }
   }
 
@@ -150,6 +127,7 @@ class GroupCreateContainer extends React.Component {
         <BackButton />
         <h1>Opret gruppe</h1>
         <GroupForm
+          changeColourAction={this.props.actions.changeGroupColour}
           changeImageAction={this.props.actions.asyncChangeImage}
           groupImageSrc={this.props.group.UI.imageSrc}
           submit={this.groupFormSubmit.bind(this)} />
@@ -208,4 +186,3 @@ Det vigtige ved eksemplet herover, er at det er kun denne komponent som kender t
  * https://github.com/gaearon/redux-thunk # Asynchronous actions.
 * Containers and components
  * https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0#.3rcz2f6zs # An article explaining why you should split components into smart and dumb.
-
