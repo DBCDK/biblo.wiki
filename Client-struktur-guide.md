@@ -167,9 +167,12 @@ export default connect(
 Det vigtige ved eksemplet herover, er at det er kun denne komponent som kender til state og actions. Denne komponent sender alt det nødvendige information og alle funktioner videre ned i komponent strukturen.
 
 ## Reducers
-I denne mappe findes Redux reducere, de har ansvar for at eksponere fra state. Der er to typer reducere i denne mappe: generiske reducere og root reduceren. Root reduceren kombinerer alle reducere i projektet til en samlet state, **når man tilføjer en ny reducer, er det vigtigt at tilføje den til root reduceren**. En generisk reducer er en funktion som modtager en state og en action, det forventes at man returnerer den nye state. den modtagne state må ikke manipuleres direkte, derfor kloner man typisk state objektet og modificerer det. En reducer kunne se ud som følger:
+I denne mappe findes Redux reducere, de har ansvar for at eksponere fra state. Der er to typer reducere i denne mappe: generiske reducere og root reduceren. Root reduceren kombinerer alle reducere i projektet til en samlet state, **når man tilføjer en ny reducer, er det vigtigt at tilføje den til root reduceren**.
+En generisk reducer er en funktion som modtager en state og en action, det forventes at man returnerer den nye state. Den modtagne state må ikke manipuleres direkte, derfor kloner man typisk state objektet og modificerer det. En reducer kunne se ud som følger:
 
 ```javascript
+'use strict';
+
 import assignToEmpty from '../Utils/assign';
 import {CHANGE_PERSON_NAME} from '../Constants/action.constants';
 
@@ -192,7 +195,7 @@ export default function personReducer(state = initialState, action) {
 ```
 
 ## Utils
-Rimeligt generisk mappe til ting der skal bruges på kryds og på tværs. Lige nu indeholder den en enkelt fil, som indeholder en enkelt funktion, der bruger til at klone et object med ændringer, ind i et ny object.
+Rimeligt generisk mappe til ting der skal bruges på kryds og tværs. Lige nu indeholder den en enkelt fil, som indeholder en enkelt funktion, der bruges til at klone et object med ændringer ind i et ny object.
 
 ## Top level
 På top niveau findes App.js, som injector redux ind i komponenter som renderes. Filen eksponerer en renderComponent funktion som skal benyttes til at renderer komponenter. Derudover anvender den redux-thunk som giver os muligheden for asynkrone actions.
