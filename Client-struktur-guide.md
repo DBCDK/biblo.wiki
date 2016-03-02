@@ -94,7 +94,7 @@ import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import 'normalize.css';
 
-// Dernæst det relevante dumme komponenter:
+// Dernæst de relevante dumme komponenter:
 // Components
 import GroupForm from '../General/GroupForm.component';
 import BackButton from '../../General/BackButton.component';
@@ -103,7 +103,7 @@ import BackButton from '../../General/BackButton.component';
 // Actions
 import * as groupActions from '../../../Actions/group.actions';
 
-// Og til importerer vi den relevanter SASS partial.
+// Og til sidst importerer vi den relevanter SASS partial.
 // SASS
 import './_groupcreatecontainer.component.scss';
 
@@ -167,7 +167,7 @@ export default connect(
 Det vigtige ved eksemplet herover, er at det er kun denne komponent som kender til state og actions. Denne komponent sender alt det nødvendige information og alle funktioner videre ned i komponent strukturen.
 
 ## Reducers
-I denne mappe findes Redux reducere, de har ansvar for at eksponere fra state. Der er to typer reducere i denne mappe: generiske reducere og root reduceren. Root reduceren kombinerer alle reducere i projektet til en samlet state, **når man tilføjer en reducer, er det vigtigt at tilføje den til root reduceren**. En generisk reducer er en funktion som modtager en state og en action, det forventes at man returnerer den nye state. den modtagne state må ikke manipuleres direkte, derfor kloner man typisk state objektet og modificerer det. En reducer kunne se ud som følger:
+I denne mappe findes Redux reducere, de har ansvar for at eksponere fra state. Der er to typer reducere i denne mappe: generiske reducere og root reduceren. Root reduceren kombinerer alle reducere i projektet til en samlet state, **når man tilføjer en ny reducer, er det vigtigt at tilføje den til root reduceren**. En generisk reducer er en funktion som modtager en state og en action, det forventes at man returnerer den nye state. den modtagne state må ikke manipuleres direkte, derfor kloner man typisk state objektet og modificerer det. En reducer kunne se ud som følger:
 
 ```javascript
 import assignToEmpty from '../Utils/assign';
