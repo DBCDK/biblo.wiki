@@ -30,7 +30,7 @@ En action tilføjes en ved følgende trin:
     ```
 
 ## Constants
-Denne mappe indeholder appens konstanter, på den måde er de samlede og nemme at ændre. 
+Denne mappe indeholder appens konstanter, på den måde er de samlet og nemme at ændre. 
 Derudover bliver det nemmere at overskue hvilke navne er taget, så man undgår name clashes.
 
 En konstant tilføjes ved følgende trin:
