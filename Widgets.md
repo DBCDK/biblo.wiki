@@ -27,3 +27,30 @@ Here are the locations we currently have:
 * ContentPageLeft
 * ContentPageFactBox
 
+## Example widgetLocations
+
+```javascript
+{
+  widgetLocations: {
+    FrontPageContent: [{
+      widgetName: 'ColoredHeaderWidget',
+      widgetConfig: {
+        title: 'VELKOMMEN TIL BIBLO',
+        text: 'Her er der grupper, konkurrencer og børn.'
+      }
+    }, {
+      widgetName: 'LatestReviewsWidget',
+      widgetConfig: {
+        displayTitle: 'Brugerne Siger',
+        reviewsToLoad: 15
+      }
+    }],
+    ContentPageLeft: [{
+      widgetName: 'ContentPageTextWidget',
+      widgetConfig: {
+        content: '<h2>Hello</h2>'
+      }
+    }]
+  }
+}
+```
